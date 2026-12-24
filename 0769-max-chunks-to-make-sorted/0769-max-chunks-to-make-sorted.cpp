@@ -1,11 +1,12 @@
 class Solution {
 public:
     int maxChunksToSorted(vector<int>& arr) {
-        int sum = 0, count = 0;
-        for(int i = 0; i<arr.size(); i++){
-            sum += arr[i];
-            if(sum == i*(i+1)/2) count++;
+        int ans =  0;
+        int biggest = 0;
+        for (int i =0;i<arr.size();i++){
+            biggest = max(biggest , arr[i]);
+            if (biggest == i) ans++;
         }
-        return count;
+        return ans ;
     }
 };
